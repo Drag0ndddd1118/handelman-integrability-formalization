@@ -1,0 +1,9 @@
+Handelman's Integrability Conjecture — Pure-Mathlib Lean 4 Formalization
+Copyright 2026 Qin Zhao (@Drag0ndddd1118)
+Licensed under the Apache License, Version 2.0.
+
+Mathematical attribution:
+- Conjecture due to David Handelman (Math. Ann. 304, 1996).
+- Proof due to Brian Simanek (arXiv:2402.10970v1, Theorem 2, 2024).
+- Problem statement specification compatible with mathdb-lean/problems (Apache-2.0).
+- All Lean 4 proof modules are original pure-Mathlib developments authored from scratch.
