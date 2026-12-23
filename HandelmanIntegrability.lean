@@ -43,7 +43,7 @@ if `0 < x < y < u < v`, then `(f y - f x) / (y - x) ≤ (f v - f u) / (v - u)`. 
 lemma secant_le_secant_of_lt {f : ℝ → ℝ} (hf : ConvexOn ℝ (Set.Ioi 0) f)
     {x y u v : ℝ} (hx : 0 < x) (hxy : x < y) (hyu : y < u) (huv : u < v) :
     (f y - f x) / (y - x) ≤ (f v - f u) / (v - u) := by
-  have hv : v ∈ Set.Ioi (0 : ℝ) := by dsimp [Set.mem_Ioi]; linarith
+  have hv : v ∈ Set.Ioi (0 : ℝ) := Set.mem_Ioi.mpr (by linarith)
   have h1 : (f y - f x) / (y - x) ≤ (f v - f x) / (v - x) :=
     hf.secant_mono_aux2 hx hv hxy (hyu.trans huv)
   have h2 : (f v - f x) / (v - x) ≤ (f v - f u) / (v - u) :=
@@ -80,9 +80,9 @@ theorem antitoneOn_of_log_convex_of_ratio_tendsto_one {h : ℝ → ℝ}
   have hden : ((n : ℝ) + 2) - ((n : ℝ) + 1) = 1 := by ring
   rw [hden, div_one] at hsec
   have hn1_pos : 0 < h ((n : ℝ) + 1) :=
-    hpos ((n : ℝ) + 1) (by dsimp [Set.mem_Ioi]; linarith)
+    hpos ((n : ℝ) + 1) (Set.mem_Ioi.mpr (by linarith))
   have hn2_pos : 0 < h ((n : ℝ) + 2) :=
-    hpos ((n : ℝ) + 2) (by dsimp [Set.mem_Ioi]; linarith)
+    hpos ((n : ℝ) + 2) (Set.mem_Ioi.mpr (by linarith))
   have hratio_eq :
       h ((n : ℝ) + 1) / h ((n : ℝ) + 2) =
         Real.exp (Real.log (h ((n : ℝ) + 1)) - Real.log (h ((n : ℝ) + 2))) := by
@@ -116,7 +116,7 @@ theorem handelman_integrability : Problem.Target := by
   filter_upwards [ae_restrict_mem measurableSet_Ioi] with x hx
   have hx0 : 0 < x := hx
   have hx_pos : 0 < h x := hpos x hx
-  have h2x_pos : 0 < h (2 * x) := hpos (2 * x) (by dsimp [Set.mem_Ioi]; linarith)
+  have h2x_pos : 0 < h (2 * x) := hpos (2 * x) (Set.mem_Ioi.mpr (by linarith))
   have h2x_le : h (2 * x) ≤ h x := hanti hx0 (by linarith)
   have hmul : h x * h (2 * x) ≤ h x ^ 2 := by nlinarith
   calc
@@ -144,7 +144,7 @@ theorem handelman_maximal_ratio_le {h : ℝ → ℝ}
   have hsum : (1 - t) + t = 1 := by ring
   have hsum' : t + (1 - t) = 1 := by ring
   have ha_mem : a ∈ Set.Ioi (0 : ℝ) := ha
-  have hab_mem : a + b ∈ Set.Ioi (0 : ℝ) := by dsimp [Set.mem_Ioi]; linarith
+  have hab_mem : a + b ∈ Set.Ioi (0 : ℝ) := Set.mem_Ioi.mpr (by linarith)
   have hmul_t : t * b = a := div_mul_cancel₀ a (ne_of_gt hb)
   have heq_2a : (1 - t) • a + t • (a + b) = 2 * a := by
     dsimp [smul_eq_mul]
@@ -161,7 +161,7 @@ theorem handelman_maximal_ratio_le {h : ℝ → ℝ}
       Real.log (h a) + Real.log (h (a + b)) := by linarith
   have ha_pos : 0 < h a := hpos a ha_mem
   have hb_pos : 0 < h b := hpos b hb
-  have h2a_pos : 0 < h (2 * a) := hpos (2 * a) (by dsimp [Set.mem_Ioi]; linarith)
+  have h2a_pos : 0 < h (2 * a) := hpos (2 * a) (Set.mem_Ioi.mpr (by linarith))
   have hab_pos : 0 < h (a + b) := hpos (a + b) hab_mem
   have hprod : h (2 * a) * h b ≤ h a * h (a + b) := by
     have hexp := Real.exp_le_exp.mpr hlog_sum
