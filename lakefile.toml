@@ -1,6 +1,6 @@
 name = "handelman-integrability-formalization"
 version = "0.1.0"
-defaultTargets = ["HandelmanIntegrability", "Submission", "Proof"]
+defaultTargets = ["HandelmanIntegrability", "Proof"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -13,9 +13,6 @@ rev = "d13f23b723b8a846827a245b89c10fc7d3f11612"
 
 [[lean_lib]]
 name = "HandelmanIntegrability"
-
-[[lean_lib]]
-name = "Submission"
 
 [[lean_lib]]
 name = "Proof"

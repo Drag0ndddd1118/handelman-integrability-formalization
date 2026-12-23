@@ -24,7 +24,7 @@ We also formalize Handelman's maximal-function identity: for every positive log-
 
 open MeasureTheory Filter
 
-namespace Problem
+namespace HandelmanSpec
 
 /-- Handelman’s integrability conjecture (MathDB `#361902` / `AHandelmanIntegrability`). -/
 abbrev Target : Prop :=
@@ -34,7 +34,7 @@ abbrev Target : Prop :=
     IntegrableOn (fun x => h x ^ 2 / h (2 * x)) (Set.Ioi 0) volume →
       IntegrableOn h (Set.Ioi 0) volume
 
-end Problem
+end HandelmanSpec
 
 namespace HandelmanIntegrability
 
@@ -106,7 +106,7 @@ lemma continuousOn_of_log_convex {h : ℝ → ℝ}
 /-- **Simanek's Theorem (2024) / Handelman's Integrability Conjecture (1996)**:
 If `h > 0` is log-convex on `(0, ∞)` with `h(n+1)/h(n+2) → 1` and `h(x)^2 / h(2x)` integrable on
 `(0, ∞)`, then `h` is Lebesgue integrable on `(0, ∞)`. -/
-theorem handelman_integrability : Problem.Target := by
+theorem handelman_integrability : HandelmanSpec.Target := by
   intro h hpos hconv hrat hint
   have hanti := antitoneOn_of_log_convex_of_ratio_tendsto_one hpos hconv hrat
   have hcont := continuousOn_of_log_convex hpos hconv

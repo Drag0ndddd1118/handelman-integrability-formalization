@@ -1,0 +1,51 @@
+name: Lean CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -sSf | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> $GITHUB_PATH
+      - name: Get Mathlib cache
+        run: lake exe cache get
+      - name: Build and verify
+        run: |
+          lake build --wfail
+          lake env lean Proof.lean
+      - name: Verify Submission.lean against FtpEvalBench.AHandelmanIntegrability
+        run: |
+          mkdir -p FtpEvalBench
+          cat << 'EOF' > FtpEvalBench/AHandelmanIntegrability.lean
+          import Mathlib.Analysis.Convex.Function
+          import Mathlib.Analysis.SpecialFunctions.Log.Basic
+          import Mathlib.MeasureTheory.Integral.IntegrableOn
+          import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+          open MeasureTheory Filter
+          namespace Problem
+          abbrev Target : Prop :=
+            ∀ h : ℝ → ℝ, (∀ x ∈ Set.Ioi (0 : ℝ), 0 < h x) →
+              ConvexOn ℝ (Set.Ioi 0) (fun x => Real.log (h x)) →
+              Tendsto (fun n : ℕ => h ((n : ℝ) + 1) / h ((n : ℝ) + 2)) atTop (nhds 1) →
+              IntegrableOn (fun x => h x ^ 2 / h (2 * x)) (Set.Ioi 0) volume →
+                IntegrableOn h (Set.Ioi 0) volume
+          end Problem
+          EOF
+          cat << 'EOF' >> lakefile.toml
+
+          [[lean_lib]]
+          name = "FtpEvalBench"
+
+          [[lean_lib]]
+          name = "Submission"
+          EOF
+          lake build --wfail Submission
+          git checkout -- lakefile.toml
+          rm -rf FtpEvalBench
